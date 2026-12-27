@@ -1,5 +1,9 @@
 /* @font-face da Inter fica no index.html: caminho relativo ao <base>, funciona no GitHub Pages */
 
+:root {
+  color-scheme: only light;
+}
+
 html,
 body {
   margin: 0;
