@@ -1,0 +1,114 @@
+{
+ "type": "FeatureCollection",
+ "name": "EXEMPLO - substituir pelo export do QGIS",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "BL-1",
+    "tipo": "BLOCO",
+    "setor": "COPA_I",
+    "cep": null
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -38.4621,
+       -12.8181
+      ],
+      [
+       -38.46174,
+       -12.8181
+      ],
+      [
+       -38.46174,
+       -12.81799
+      ],
+      [
+       -38.4621,
+       -12.81799
+      ],
+      [
+       -38.4621,
+       -12.8181
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "BL-6",
+    "tipo": "BLOCO",
+    "setor": "COPA_I",
+    "cep": "43724-680"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -38.4621,
+       -12.8184
+      ],
+      [
+       -38.46174,
+       -12.8184
+      ],
+      [
+       -38.46174,
+       -12.818290000000001
+      ],
+      [
+       -38.4621,
+       -12.818290000000001
+      ],
+      [
+       -38.4621,
+       -12.8184
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "SB-21",
+    "tipo": "SOBRADO",
+    "setor": "SOBRADO",
+    "cep": null
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -38.4606,
+       -12.8179
+      ],
+      [
+       -38.46035,
+       -12.8179
+      ],
+      [
+       -38.46035,
+       -12.81782
+      ],
+      [
+       -38.4606,
+       -12.81782
+      ],
+      [
+       -38.4606,
+       -12.8179
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

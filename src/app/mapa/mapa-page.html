@@ -1,0 +1,214 @@
+<svg
+  #svg
+  class="mapa"
+  [attr.viewBox]="vbAttr()"
+  preserveAspectRatio="xMidYMid meet"
+  role="img"
+  aria-label="Mapa da Ilha de São João"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)"
+  (wheel)="onWheel($event)"
+>
+  <rect
+    [attr.x]="plano.viewBox[0] - 2000"
+    [attr.y]="plano.viewBox[1] - 2000"
+    [attr.width]="plano.viewBox[2] + 4000"
+    [attr.height]="plano.viewBox[3] + 4000"
+    class="mata"
+  />
+  <defs>
+    <!-- textura de casario: quadradinhos do tamanho de uma casa -->
+    <pattern id="casario" patternUnits="userSpaceOnUse" width="14" height="11" patternTransform="rotate(-28)">
+      <rect width="14" height="11" class="casario-fundo" />
+      <rect x="1" y="1" width="8" height="6" rx="0.8" class="casario-casa" />
+      <rect x="9.5" y="6.5" width="3.5" height="3.5" rx="0.5" class="casario-casa" />
+    </pattern>
+  </defs>
+  @for (d of urbano; track $index) {
+    <path [attr.d]="d" class="urbano" />
+  }
+  @for (d of casario; track $index) {
+    <path [attr.d]="d" class="casario" />
+  }
+  @for (v of vaos; track $index) {
+    <path [attr.d]="v.d" [class]="'vao ' + v.tipo" />
+  }
+  @for (d of calcadas; track $index) {
+    <path [attr.d]="d" class="calcada" />
+  }
+  <!-- vielas de pedestre entre os sobrados -->
+  @for (v of vielas; track $index) {
+    <path [attr.d]="v.d" class="viela-borda" [attr.stroke-width]="v.largura + px() * 1.6" />
+  }
+  @for (v of vielas; track $index) {
+    <path [attr.d]="v.d" class="viela" [attr.stroke-width]="v.largura" />
+  }
+  @for (d of pracas; track $index) {
+    <path [attr.d]="d" class="praca" />
+  }
+  @for (q of quadras; track $index) {
+    <path [attr.d]="q.piso" [class]="'quadra ' + q.tipo" />
+    <path [attr.d]="q.linhas" class="quadra-linhas" [attr.stroke-width]="px() * 1.2" />
+  }
+
+  @for (d of patios; track $index) {
+    <path [attr.d]="d" class="patio" />
+  }
+
+  <!-- ruas: eixo do OSM corrigido pelo asfalto do satélite; contorno, asfalto, faixa -->
+  @for (v of vias; track $index) {
+    <path [attr.d]="v.d" [class]="'via-contorno ' + v.classe" [attr.stroke-width]="v.largura + px() * 2.5" />
+  }
+  @for (v of vias; track $index) {
+    <path [attr.d]="v.d" [class]="'via ' + v.classe" [attr.stroke-width]="v.largura" />
+  }
+  @for (v of vias; track $index) {
+    @if (v.faixa) {
+      <path
+        [attr.d]="v.d"
+        class="faixa"
+        [attr.stroke-width]="px() * 1.3"
+        [attr.stroke-dasharray]="px() * 9 + ' ' + px() * 7"
+      />
+    }
+  }
+  @for (v of pedestres; track $index) {
+    <path
+      [attr.d]="v.d"
+      class="pedestre"
+      [attr.stroke-width]="px() * 2"
+      [attr.stroke-dasharray]="px() * 4 + ' ' + px() * 3"
+    />
+  }
+  <!-- prédios: sombras primeiro, depois volumes de trás pra frente -->
+  <g class="sombras">
+    @for (v of outros; track $index) {
+      <path [attr.d]="v.sombra" />
+    }
+    @for (p of predios; track p.e.codigo) {
+      @for (v of p.volumes; track $index) {
+        <path [attr.d]="v.sombra" />
+      }
+    }
+  </g>
+  @for (v of outros; track $index) {
+    <g class="volume outro">
+      @for (w of v.paredes; track $index) {
+        <path [attr.d]="w.d" [class]="'parede ' + w.tom" />
+      }
+      <path [attr.d]="v.telhado" class="telhado" />
+    </g>
+  }
+  @for (p of predios; track p.e.codigo) {
+    <a
+      [attr.href]="'/' + p.slug"
+      class="predio volume"
+      [class.sobrado]="p.e.tipo === 'SOBRADO'"
+      [class.sel]="p.e === selecionada()"
+      [attr.aria-label]="p.e.codigo"
+      (click)="clicar($event, p.slug)"
+    >
+      @for (v of p.volumes; track $index) {
+        @for (w of v.paredes; track $index) {
+          <path [attr.d]="w.d" [class]="'parede ' + w.tom" />
+        }
+        <path [attr.d]="v.telhado" class="telhado" />
+      }
+    </a>
+  }
+
+  @if (selecionada(); as s) {
+    @for (en of s.entradas; track $index) {
+      @if (en.nome) {
+        <circle class="entrada" [attr.cx]="en.ponto[0]" [attr.cy]="en.ponto[1]" [attr.r]="px() * 5" [attr.stroke-width]="px() * 2" />
+      }
+    }
+  }
+
+  @if (gps(); as g) {
+    <g class="gps">
+      <circle [attr.cx]="g.x" [attr.cy]="g.y" [attr.r]="g.r" class="gps-raio" />
+      <circle [attr.cx]="g.x" [attr.cy]="g.y" [attr.r]="px() * 7" [attr.stroke-width]="px() * 2.5" class="gps-ponto" />
+    </g>
+  }
+
+  <!-- nomes de rua: fonte e halo compensados pra ficar sempre ~11px na tela -->
+  <g class="nomes-rua" [attr.font-size]="px() * 11" [attr.stroke-width]="px() * 3.5" [attr.letter-spacing]="px() * 0.4">
+    @for (r of nomesDeRua; track r.id) {
+      <path [attr.id]="r.id" [attr.d]="r.d" fill="none" />
+    }
+    @for (r of ruasVisiveis(); track r.id) {
+      <text dy="0.35em">
+        <textPath [attr.href]="'#' + r.id" startOffset="50%">{{ r.nome }}</textPath>
+      </text>
+    }
+  </g>
+</svg>
+
+<!-- rótulos em HTML: nítidos em qualquer zoom, com colisão e nível de detalhe -->
+<div class="rotulos" aria-hidden="true">
+  @for (r of rotulos(); track r.id) {
+    <span
+      class="rotulo"
+      [class]="'rotulo ' + r.tipo + (r.sub ? ' ' + r.sub : '') + (r.sel ? ' sel' : '')"
+      [style.transform]="'translate3d(' + r.x + 'px,' + r.y + 'px,0)'"
+    >
+      @if (r.tipo === 'marco') {
+        <i></i>
+      }
+      {{ r.texto }}
+    </span>
+  }
+</div>
+
+<form class="busca" (submit)="buscar($event)">
+  <span class="marca">Ilha de São João</span>
+  <input
+    type="search"
+    list="codigos"
+    placeholder="Buscar bloco ou sobrado (ex: BL-6, SB-21)"
+    aria-label="Buscar bloco ou sobrado"
+    [value]="busca()"
+    (input)="busca.set($any($event.target).value); erroBusca.set(false)"
+  />
+  <datalist id="codigos">
+    @for (c of codigos; track c) {
+      <option [value]="c"></option>
+    }
+  </datalist>
+  @if (erroBusca()) {
+    <small class="erro">Não encontrei esse código.</small>
+  }
+</form>
+
+<div class="zoom">
+  <button type="button" (click)="zoomBotao(0.7)" aria-label="Aproximar">+</button>
+  <button type="button" (click)="zoomBotao(1.4)" aria-label="Afastar">−</button>
+  <button type="button" (click)="verTudo()" aria-label="Ver tudo">⤢</button>
+  <button type="button" (click)="localizar()" aria-label="Minha localização" [class.ativo]="gps()">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="currentColor" />
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2" />
+    </svg>
+  </button>
+</div>
+
+<ul class="legenda">
+  <li><span class="cor bloco"></span>Bloco</li>
+  <li><span class="cor sobrado"></span>Sobrado</li>
+</ul>
+
+@if (aviso(); as a) {
+  <div class="aviso" role="status">{{ a }}</div>
+}
+
+@if (selecionada(); as s) {
+  <section class="cartao">
+    <button type="button" class="fechar" (click)="fechar()" aria-label="Fechar">×</button>
+    <h1>{{ s.codigo }}</h1>
+    <p>{{ descricao() }}@if (rua(); as r) { · {{ r }} }</p>
+  </section>
+}

@@ -1,0 +1,522 @@
+:host {
+  --azul: #dde6f3;
+  --azul-borda: #5b82b8;
+  --laranja: #f7e4d1;
+  --laranja-borda: #c98a52;
+  --destaque: #ffd166;
+  --tinta: #1f2a37;
+
+  display: block;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #cfe2c0;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+}
+
+.mapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none; // o pan/zoom é nosso, não do navegador
+  user-select: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+// ---------- paleta: chão claro, ruas brancas, prédios neutros com toque de cor ----------
+
+.mata {
+  fill: #cfe2c0;
+}
+.urbano {
+  fill: #f1ede6;
+  fill-rule: evenodd;
+}
+.casario {
+  fill: url(#casario);
+}
+.casario-fundo {
+  fill: #eee9e0;
+}
+.casario-casa {
+  fill: #e3dbcd;
+}
+.vao {
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+
+  &.piso {
+    fill: #e9e4da;
+    stroke: #dcd4c6;
+  }
+  &.verde {
+    fill: #d5e7c5;
+    stroke: #bcd8a6;
+  }
+}
+.viela-borda,
+.viela {
+  fill: none;
+  stroke-linecap: square;
+  stroke-linejoin: round;
+}
+.viela-borda {
+  stroke: #d5cbb9;
+}
+.viela {
+  stroke: #faf7f1;
+}
+
+.calcada {
+  fill: #e7e1d6;
+  stroke: #d6cdbd;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.patio {
+  fill: #e5e2dc;
+  stroke: #d3cec4;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.praca {
+  fill: #c5e1b0;
+  stroke: #a7cc90;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.quadra {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+
+  &.quadra {
+    fill: #9fc9b6;
+    stroke: #7fae99;
+  }
+  &.campo_terra {
+    fill: #dca98a;
+    stroke: #c38c6c;
+  }
+  &.campo_areia {
+    fill: #ead3ad;
+    stroke: #d2b585;
+  }
+}
+.quadra-linhas {
+  fill: none;
+  stroke: rgb(255 255 255 / 85%);
+}
+
+.via-contorno,
+.via,
+.faixa,
+.pedestre {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.via-contorno {
+  stroke: #d2cbbd;
+
+  &.principal {
+    stroke: #e3c36e;
+  }
+  &.terra {
+    stroke: #d6c39b;
+  }
+}
+.via {
+  stroke: #ffffff;
+
+  &.principal {
+    stroke: #fde9a8;
+  }
+  &.terra {
+    stroke: #efe3c6;
+  }
+}
+.faixa {
+  stroke: #e2dccf;
+}
+.pedestre {
+  stroke: #b9ad98;
+  stroke-linecap: butt;
+}
+
+// ---------- volumes ----------
+
+.sombras path {
+  fill: rgb(70 55 35 / 16%);
+}
+
+.volume {
+  .telhado,
+  .parede {
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition: fill 0.15s;
+  }
+}
+
+.predio {
+  cursor: pointer;
+
+  .telhado {
+    fill: #dde6f3;
+    stroke: #9fb2cc;
+  }
+  .parede.claro {
+    fill: #bccadd;
+    stroke: #9fb2cc;
+  }
+  .parede.escuro {
+    fill: #a9b9cf;
+    stroke: #95a8c2;
+  }
+
+  &.sobrado {
+    .telhado {
+      fill: #f7e4d1;
+      stroke: #d4ab86;
+    }
+    .parede.claro {
+      fill: #e8c9aa;
+      stroke: #d4ab86;
+    }
+    .parede.escuro {
+      fill: #ddb995;
+      stroke: #c99f78;
+    }
+  }
+
+  &:hover .telhado {
+    filter: brightness(1.04);
+  }
+
+  &.sel {
+    .telhado {
+      fill: #ffd166;
+      stroke: #b58a1c;
+    }
+    .parede.claro {
+      fill: #ebb93f;
+      stroke: #b58a1c;
+    }
+    .parede.escuro {
+      fill: #d9a52e;
+      stroke: #b58a1c;
+    }
+  }
+}
+
+.outro {
+  .telhado {
+    fill: #ebe7df;
+    stroke: #cfc8bb;
+  }
+  .parede {
+    fill: #d9d3c8;
+    stroke: #cfc8bb;
+  }
+}
+
+.entrada {
+  fill: #e63946;
+  stroke: #fff;
+}
+
+.gps-raio {
+  fill: rgb(66 133 244 / 14%);
+  stroke: rgb(66 133 244 / 35%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.gps-ponto {
+  fill: #4285f4;
+  stroke: #fff;
+}
+
+.nomes-rua {
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-feature-settings: 'cv08' 1;
+  font-weight: 600;
+  fill: #3c4550;
+  stroke: #f4f1ea;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+// ---------- rótulos (HTML) ----------
+
+.rotulos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.rotulo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  // o transform posiciona o centro; o translate(-50%) centraliza o chip nele
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+  background: rgb(255 255 255 / 92%);
+  border-radius: 11px;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 12%),
+    0 1px 3px rgb(0 0 0 / 18%);
+  will-change: transform;
+  animation: aparece 0.18s ease-out;
+
+  // ponto de cor do tipo, antes do código
+  &.bloco::before,
+  &.sobrado::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--azul-borda);
+  }
+  &.sobrado::before {
+    background: var(--laranja-borda);
+  }
+  &.sel {
+    color: #fff;
+    background: var(--tinta);
+    z-index: 2;
+
+    &::before {
+      background: var(--destaque);
+    }
+  }
+
+  &.entrada {
+    height: 18px;
+    padding: 0 6px;
+    font-size: 11px;
+    color: #fff;
+    background: #e63946;
+    border-radius: 9px;
+    translate: -50% calc(-100% - 7px); // acima do pino
+  }
+
+  // setores: tipografia de "bairro", sem caixa
+  &.setor {
+    height: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #4b5563;
+    text-shadow:
+      0 0 3px #f4f1ea,
+      0 0 3px #f4f1ea,
+      0 0 6px #f4f1ea;
+  }
+
+  // marcos: pino colorido + nome ao lado
+  &.marco {
+    translate: -11px -50%;
+    padding-left: 4px;
+    font-weight: 600;
+
+    i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 0.5px rgb(0 0 0 / 25%);
+    }
+    &.praca i {
+      background: #2e7d32;
+    }
+    &.igreja i {
+      background: #6a4c93;
+    }
+    &.comercio i {
+      background: #e63946;
+    }
+    &.esporte i {
+      background: #2b8a6e;
+    }
+    &.escola i {
+      background: #e09f00;
+    }
+    &.farmacia i {
+      background: #1479c4;
+    }
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+// ---------- controles ----------
+
+.busca {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 20%);
+
+  .marca {
+    font-weight: 700;
+    color: #0f4c5c;
+  }
+  input {
+    font-size: 1rem;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  .erro {
+    color: #c1121f;
+  }
+}
+
+.zoom {
+  position: absolute;
+  right: 0.75rem;
+  top: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: #3c4550;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+}
+
+.zoom button.ativo {
+  color: #4285f4;
+}
+
+.aviso {
+  position: absolute;
+  left: 50%;
+  top: 6.5rem;
+  translate: -50% 0;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  color: #fff;
+  background: rgb(31 42 55 / 92%);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (min-width: 520px) {
+  .zoom {
+    top: 0.75rem;
+  }
+}
+
+.legenda {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.5rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  list-style: none;
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.8rem;
+  background: rgb(255 255 255 / 85%);
+  border-radius: 6px;
+
+  .cor {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.3rem;
+    vertical-align: -1px;
+    border-radius: 2px;
+  }
+  .bloco {
+    background: var(--azul);
+    box-shadow: inset 0 0 0 1px var(--azul-borda);
+  }
+  .sobrado {
+    background: var(--laranja);
+    box-shadow: inset 0 0 0 1px var(--laranja-borda);
+  }
+}
+
+.cartao {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 2.2rem;
+  max-width: 420px;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 25%);
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+  p {
+    margin: 0.15rem 0 0;
+    color: #444;
+  }
+  .fechar {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.6rem;
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+}
+

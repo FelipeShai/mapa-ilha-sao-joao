@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "nome": "Boteco da Neide (exemplo)", "categoria": "Bar", "whatsapp": "71999999999" },
+      "geometry": { "type": "Point", "coordinates": [-38.46072, -12.81835] }
+    }
+  ]
+}
