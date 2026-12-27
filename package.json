@@ -9,7 +9,9 @@
     "test": "ng test",
     "serve:ssr:frontend": "node dist/frontend/server/server.mjs",
     "og": "node tools/og.mjs",
-    "prebuild": "npm run og"
+    "prebuild": "npm run og",
+    "build:pages": "ng build --base-href /mapa-ilha-sao-joao/",
+    "prebuild:pages": "npm run og"
   },
   "private": true,
   "packageManager": "npm@10.9.9",

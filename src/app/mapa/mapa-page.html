@@ -103,7 +103,7 @@
   }
   @for (p of predios; track p.e.codigo) {
     <a
-      [attr.href]="'/' + p.slug"
+      [attr.href]="p.slug"
       class="predio volume"
       [class.sobrado]="p.e.tipo === 'SOBRADO'"
       [class.sel]="p.e === selecionada()"
@@ -195,6 +195,8 @@
     </svg>
   </button>
 </div>
+
+<a class="credito" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
 
 <ul class="legenda">
   <li><span class="cor bloco"></span>Bloco</li>

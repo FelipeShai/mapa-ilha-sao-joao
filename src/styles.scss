@@ -1,11 +1,4 @@
-/* Inter oficial (rsms/inter), subconjunto latino com todas as features: o do fontsource tira o cv08 */
-@font-face {
-  font-family: 'Inter Variable';
-  src: url('/fonts/InterVariable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* @font-face da Inter fica no index.html: caminho relativo ao <base>, funciona no GitHub Pages */
 
 html,
 body {

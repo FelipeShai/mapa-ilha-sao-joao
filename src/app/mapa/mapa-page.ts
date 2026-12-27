@@ -255,7 +255,7 @@ export class MapaPage {
     this.ultimoToque = { t: agora, x: ev.clientX, y: ev.clientY };
     // Com pointer capture o click cai no <svg>, então a seleção é decidida aqui.
     const alvo = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('a.predio');
-    const s = alvo?.getAttribute('href')?.slice(1);
+    const s = alvo?.getAttribute('href');
     if (s) void this.router.navigate(['/', s]);
   }
 
