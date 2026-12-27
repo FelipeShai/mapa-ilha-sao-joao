@@ -324,6 +324,20 @@
     translate: -50% calc(-100% - 7px); // acima do pino
   }
 
+  // lado do bloco sem seleção: etiqueta discreta centrada na entrada
+  &.entrada.lado {
+    height: 17px;
+    padding: 0 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #b8323d;
+    background: rgb(255 255 255 / 94%);
+    box-shadow:
+      0 0 0 1px rgb(230 57 70 / 45%),
+      0 1px 2px rgb(0 0 0 / 15%);
+    translate: -50% -50%;
+  }
+
   // setores: tipografia de "bairro", sem caixa
   &.setor {
     height: auto;
@@ -724,6 +738,13 @@
     &.entrada {
       color: #fff;
       background: #e63946;
+    }
+    &.entrada.lado {
+      color: #ff8a93;
+      background: rgb(30 34 40 / 94%);
+      box-shadow:
+        0 0 0 1px rgb(255 120 130 / 45%),
+        0 1px 2px rgb(0 0 0 / 50%);
     }
     &.setor {
       background: none;

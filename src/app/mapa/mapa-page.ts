@@ -34,6 +34,12 @@ import { aplicarSeo, pagina } from './seo';
 type Vb = [number, number, number, number];
 
 const VB_INICIAL = plano.inicial;
+
+// A rota muda entre / e /:codigo e o Angular recria a página. Isto guarda a vista
+// entre uma e outra, só no navegador (no prerender cada página começa do zero).
+let ultimaVista: Vb | null = null;
+/** Seleção feita tocando no mapa: a próxima página mantém o enquadramento. */
+let manterVista = false;
 const LIMITE = plano.viewBox;
 const LARGURA_MIN = 50; // zoom máximo, em unidades da planta
 
@@ -99,7 +105,7 @@ export class MapaPage {
     a.localeCompare(b, 'pt-BR', { numeric: true }),
   );
 
-  protected readonly vb = signal<Vb>([...VB_INICIAL]);
+  protected readonly vb = signal<Vb>([...(ultimaVista ?? VB_INICIAL)]);
   protected readonly vbAttr = computed(() => this.vb().join(' '));
   /** Tamanho da área do mapa em px. No SSR assume ~1200x800. */
   private readonly tela = signal({ w: 1200, h: 800 });
@@ -161,10 +167,19 @@ export class MapaPage {
       });
     });
 
+    effect(() => {
+      const v = this.vb();
+      if (this.navegador) ultimaVista = v;
+    });
+
     // Prédio na URL: centraliza com zoom. No SSR já sai enquadrado.
     effect(() => {
       const e = this.selecionada();
-      untracked(() => (e ? this.irPara(this.enquadrar(e)) : undefined));
+      untracked(() => {
+        // link direto ou busca: leva até o prédio. Toque no mapa: fica onde estava.
+        if (manterVista) manterVista = false;
+        else if (e) this.irPara(this.enquadrar(e));
+      });
     });
 
     const destroy = inject(DestroyRef);
@@ -242,7 +257,11 @@ export class MapaPage {
     // Com pointer capture o click cai no <svg>, então a seleção é decidida aqui.
     const alvo = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('a.predio');
     const s = alvo?.getAttribute('href');
-    if (s) void this.router.navigate(['/', s]);
+    if (s) {
+      // tocar no prédio que já está selecionado não muda a rota, então nem marca
+      manterVista = s !== this.codigo();
+      void this.router.navigate(['/', s]);
+    }
   }
 
   private deslizar(vx: number, vy: number): void {
@@ -273,7 +292,11 @@ export class MapaPage {
    */
   protected clicar(ev: MouseEvent, s: string): void {
     ev.preventDefault();
-    if (ev.detail === 0) void this.router.navigate(['/', s]);
+    if (ev.detail === 0) {
+      // tocar no prédio que já está selecionado não muda a rota, então nem marca
+      manterVista = s !== this.codigo();
+      void this.router.navigate(['/', s]);
+    }
   }
 
   protected zoomBotao(fator: number): void {

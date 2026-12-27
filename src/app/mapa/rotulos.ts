@@ -82,6 +82,43 @@ const MARCOS: Candidato[] = [
   })),
 ].map((m) => ({ id: 'm:' + m.nome, texto: m.nome, tipo: 'marco' as const, sub: m.tipo, ponto: m.ponto, prioridade: 4 }));
 
+// Lados dos blocos (A/B à esquerda, C/D à direita): uma etiqueta perto de cada ponta,
+// sobre o telhado, no eixo comprido do bloco. Qual ponta é A/B vem das entradas da planta.
+function lados(e: Edificacao): Candidato[] {
+  const ab = e.entradas.find((en) => en.nome === 'A/B');
+  const cd = e.entradas.find((en) => en.nome === 'C/D');
+  if (!ab || !cd) return [];
+  const p = e.partes[0];
+  let u: Ponto = [p[1][0] - p[0][0], p[1][1] - p[0][1]];
+  const w: Ponto = [p[2][0] - p[1][0], p[2][1] - p[1][1]];
+  if (Math.hypot(...u) < Math.hypot(...w)) u = w;
+  const L = Math.hypot(...u);
+  const [ux, uy] = [u[0] / L, u[1] / L];
+  const pts = e.partes.flat();
+  const al = pts.map(([x, y]) => x * ux + y * uy);
+  const tr = pts.map(([x, y]) => -x * uy + y * ux);
+  const [a0, a1] = [Math.min(...al), Math.max(...al)];
+  const t = (Math.min(...tr) + Math.max(...tr)) / 2;
+  const noEixo = (a: number): Ponto => [a * ux - t * uy, a * uy + t * ux];
+  // desloca pro telhado, igual ao rótulo do código
+  const base = noEixo((a0 + a1) / 2);
+  const tel = centroTelhado(e);
+  const sobe = (q: Ponto): Ponto => [q[0] + tel[0] - base[0], q[1] + tel[1] - base[1]];
+  const recuo = (a1 - a0) * 0.12;
+  const pontas = [sobe(noEixo(a0 + recuo)), sobe(noEixo(a1 - recuo))];
+  const d = (q: Ponto, r: Ponto) => Math.hypot(q[0] - r[0], q[1] - r[1]);
+  const abPrimeiro = d(pontas[0], ab.ponto) + d(pontas[1], cd.ponto) <= d(pontas[1], ab.ponto) + d(pontas[0], cd.ponto);
+  const [pAB, pCD] = abPrimeiro ? pontas : [pontas[1], pontas[0]];
+  return [
+    { id: `e:${e.codigo}:A/B`, texto: 'A/B', tipo: 'entrada', sub: 'lado', ponto: pAB, prioridade: 1 },
+    { id: `e:${e.codigo}:C/D`, texto: 'C/D', tipo: 'entrada', sub: 'lado', ponto: pCD, prioridade: 1 },
+  ];
+}
+const LADOS: Candidato[] = plano.edificacoes.filter((e) => e.tipo === 'BLOCO').flatMap(lados);
+
+/** Zoom a partir do qual os lados A/B e C/D de todos os blocos aparecem. */
+export const K_LADOS = 1;
+
 const SETORES: Candidato[] = (['COPA_I', 'COPA_II', 'SOBRADO'] as const).map((s) => {
   const es = plano.edificacoes.filter((e) => e.setor === s);
   const cx = es.reduce((t, e) => t + e.centro[0], 0) / es.length;
@@ -121,7 +158,8 @@ export function rotulosVisiveis(p: Projecao, selecionado: Edificacao | undefined
   if (selecionado) {
     cand.push({ ...PREDIOS.find((c) => c.id === selecionado.codigo)!, prioridade: 10 });
     for (const en of selecionado.entradas) {
-      if (en.nome) cand.push({ id: 'e:' + en.nome, texto: en.nome, tipo: 'entrada', ponto: en.ponto, prioridade: 9 });
+      if (en.nome)
+        cand.push({ id: `e:${selecionado.codigo}:${en.nome}`, texto: en.nome, tipo: 'entrada', sub: 'pino', ponto: en.ponto, prioridade: 9 });
     }
   }
   cand.push(...MARCOS);
@@ -132,6 +170,7 @@ export function rotulosVisiveis(p: Projecao, selecionado: Edificacao | undefined
     // o chip tem que caber no comprimento do prédio e o prédio não pode ser um risco
     if (c.comp! * p.k >= largura * 0.92 && c.esp! * p.k >= 16) cand.push(c);
   }
+  if (p.k >= K_LADOS) cand.push(...LADOS.filter((c) => !c.id.startsWith(`e:${selecionado?.codigo}:`)));
   cand.sort((a, b) => b.prioridade - a.prioridade);
 
   const ocupado: { x0: number; y0: number; x1: number; y1: number }[] = [];
@@ -148,7 +187,12 @@ export function rotulosVisiveis(p: Projecao, selecionado: Edificacao | undefined
     ocupado.push(b);
     out.push({ id: c.id, texto: c.texto, tipo: c.tipo, sub: c.sub, x, y, sel: c.prioridade === 10 });
   }
-  return out;
+  // lado sozinho confunde: cada bloco mostra A/B e C/D juntos, ou nenhum
+  const lado = (r: Rotulo) => r.id.lastIndexOf(':') > 1 && r.tipo === 'entrada' && r.sub === 'lado';
+  const bloco = (r: Rotulo) => r.id.slice(0, r.id.lastIndexOf(':'));
+  const n = new Map<string, number>();
+  for (const r of out) if (lado(r)) n.set(bloco(r), (n.get(bloco(r)) ?? 0) + 1);
+  return out.filter((r) => !lado(r) || n.get(bloco(r)) === 2);
 }
 
 // ---------- nomes de rua ----------
