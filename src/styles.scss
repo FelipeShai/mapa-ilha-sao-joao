@@ -1,7 +1,8 @@
 /* @font-face da Inter fica no index.html: caminho relativo ao <base>, funciona no GitHub Pages */
 
 :root {
-  color-scheme: only light;
+  /* tema claro e escuro próprios: o navegador não força a inversão de cores */
+  color-scheme: light dark;
 }
 
 html,
