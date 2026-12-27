@@ -43,6 +43,10 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
+# Gerados no prebuild (tools/sitemap.mjs)
+/public/sitemap.xml
+/public/robots.txt
+
 # Cache do Angular CLI
 /.angular
 

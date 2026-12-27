@@ -11,6 +11,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import {
@@ -28,7 +29,7 @@ import {
 } from '../data/dados';
 import { projecao, ruaCabe, rotulosVisiveis } from './rotulos';
 import { ALTURA, alturaDe, calcada, volume } from './volume';
-import { SITE_URL } from '../config';
+import { aplicarSeo, pagina } from './seo';
 
 type Vb = [number, number, number, number];
 
@@ -147,24 +148,9 @@ export class MapaPage {
     const title = inject(Title);
     const meta = inject(Meta);
 
-    // Roda também no prerender: cada /bl-x sai com título e descrição próprios.
-    effect(() => {
-      const e = this.selecionada();
-      const titulo = e ? `${e.codigo} | Ilha de São João` : 'Mapa da Ilha de São João';
-      const desc = e
-        ? `${descrever(e)}. Ilha de São João, Simões Filho - BA.`
-        : 'Mapa dos blocos, sobrados e ruas da Ilha de São João, Simões Filho - BA.';
-      title.setTitle(titulo);
-      meta.updateTag({ name: 'description', content: desc });
-      meta.updateTag({ property: 'og:title', content: titulo });
-      meta.updateTag({ property: 'og:description', content: desc });
-      // imagem do preview: recorte do mapa gerado no build (tools/og.mjs)
-      const img = `${SITE_URL}/og/${e ? slug(e.codigo) : 'ilha'}.png`;
-      meta.updateTag({ property: 'og:image', content: img });
-      meta.updateTag({ property: 'og:image:width', content: '1200' });
-      meta.updateTag({ property: 'og:image:height', content: '630' });
-      meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-    });
+    // Roda também no prerender: cada /bl-x sai com título, descrição e prévia próprios.
+    const doc = inject(DOCUMENT);
+    effect(() => aplicarSeo(doc, title, meta, pagina(this.selecionada(), this.rua())));
 
     effect(() => {
       const v = 1 / this.proj().k;

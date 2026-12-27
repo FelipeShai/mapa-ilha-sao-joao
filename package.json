@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:frontend": "node dist/frontend/server/server.mjs",
-    "og": "node tools/og.mjs",
+    "og": "node tools/og.mjs && node tools/sitemap.mjs",
     "prebuild": "npm run og",
     "build:pages": "ng build",
     "prebuild:pages": "npm run og"
