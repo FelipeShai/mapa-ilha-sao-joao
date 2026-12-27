@@ -50,8 +50,14 @@ export interface Plano {
   vielas: { tipo: 'long' | 'trans'; largura: number; pontos: Ponto[] }[];
   /** Asfalto fora das ruas (estacionamentos), medido no satélite. */
   patios: Poligono[];
-  /** Área de casas fora do conjunto (textura, sem contorno de cada casa). */
+  /** Área de casas fora do conjunto (chão do entorno). */
   casario: Poligono[];
+  /** Casas e galpões do entorno: Overture Maps (Google, Microsoft, OSM) + telhados medidos no satélite. */
+  casas: { p: Poligono; grande: 0 | 1 }[];
+  /** Ampliações dos sobrados (puxadinhos, coberturas) além da planta original. */
+  anexos: Poligono[];
+  /** Chão em volta das casas que ficam no meio da mata. */
+  quintais: Poligono[];
   vias: Via[];
   pracas: Poligono[];
   /** Quadras e campos (contorno medido no satélite). */
