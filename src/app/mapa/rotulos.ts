@@ -116,6 +116,9 @@ function lados(e: Edificacao): Candidato[] {
 }
 const LADOS: Candidato[] = plano.edificacoes.filter((e) => e.tipo === 'BLOCO').flatMap(lados);
 
+/** Zoom a partir do qual os pontos de comércio aparecem. */
+export const K_COMERCIO = 1.6;
+
 /** Zoom a partir do qual os lados A/B e C/D de todos os blocos aparecem. */
 export const K_LADOS = 1;
 
@@ -162,7 +165,8 @@ export function rotulosVisiveis(p: Projecao, selecionado: Edificacao | undefined
         cand.push({ id: `e:${selecionado.codigo}:${en.nome}`, texto: en.nome, tipo: 'entrada', sub: 'pino', ponto: en.ponto, prioridade: 9 });
     }
   }
-  cand.push(...MARCOS);
+  // comércio só com zoom: na visão geral ficam os marcos de referência
+  cand.push(...MARCOS.filter((m) => m.sub !== 'comercio' || p.k >= K_COMERCIO));
   if (p.k < K_SETORES) cand.push(...SETORES);
   for (const c of PREDIOS) {
     if (c.id === selecionado?.codigo) continue;
