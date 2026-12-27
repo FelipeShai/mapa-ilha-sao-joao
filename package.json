@@ -10,7 +10,7 @@
     "serve:ssr:frontend": "node dist/frontend/server/server.mjs",
     "og": "node tools/og.mjs",
     "prebuild": "npm run og",
-    "build:pages": "ng build --base-href /mapa-ilha-sao-joao/",
+    "build:pages": "ng build",
     "prebuild:pages": "npm run og"
   },
   "private": true,
