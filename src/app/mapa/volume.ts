@@ -5,7 +5,7 @@ import { Edificacao, Poligono, Ponto, path } from '../data/dados';
  * "olham" pra quem vê (normal apontando pra baixo na tela) aparecem.
  * Alturas reduzidas (não reais) pra o telhado não esconder a rua e a viela ao norte; em unidades do mapa (~0,74 m).
  */
-export const ALTURA = { BLOCO: 4.5, SOBRADO: 2.5, OUTRO: 2 } as const;
+export const ALTURA = { BLOCO: 4.5, SOBRADO: 2.5, OUTRO: 2, CASA: 1.6, GALPAO: 2.2, ANEXO: 1.8 } as const;
 
 /** Luz vindo do noroeste: sombra cai pro sudeste. */
 const SOMBRA = { dx: 0.55, dy: 0.3 };
@@ -52,6 +52,12 @@ export function volume(p: Poligono, h: number): Volume {
 }
 
 export const alturaDe = (e: Edificacao) => ALTURA[e.tipo];
+
+/** Muitos volumes num caminho só por camada (centenas de casas viram 4 <path>). */
+export function juntar(vs: Volume[]): { sombra: string; claro: string; escuro: string; telhado: string } {
+  const pega = (tom: 'claro' | 'escuro') => vs.flatMap((v) => v.paredes.filter((w) => w.tom === tom).map((w) => w.d)).join('');
+  return { sombra: vs.map((v) => v.sombra).join(''), claro: pega('claro'), escuro: pega('escuro'), telhado: vs.map((v) => v.telhado).join('') };
+}
 
 /** Ponto do rótulo: centro do telhado, não do chão. */
 export const centroTelhado = (e: Edificacao): Ponto => [e.centro[0], e.centro[1] - alturaDe(e)];

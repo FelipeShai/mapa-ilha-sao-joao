@@ -28,7 +28,7 @@ import {
   slug,
 } from '../data/dados';
 import { projecao, ruaCabe, rotulosVisiveis } from './rotulos';
-import { ALTURA, alturaDe, calcada, volume } from './volume';
+import { ALTURA, alturaDe, calcada, juntar, volume } from './volume';
 import { aplicarSeo, pagina } from './seo';
 
 type Vb = [number, number, number, number];
@@ -52,6 +52,14 @@ const PREDIOS = [...plano.edificacoes]
     volumes: e.partes.map((p) => volume(p, alturaDe(e))),
   }));
 const OUTROS = plano.outros.map((p) => volume(p, ALTURA.OUTRO));
+/** Entorno: casas, galpões e ampliações dos sobrados, de trás pra frente. */
+const porY = <T extends { p: [number, number][] }>(xs: T[]) =>
+  [...xs].sort((a, b) => a.p.reduce((s, q) => s + q[1], 0) / a.p.length - b.p.reduce((s, q) => s + q[1], 0) / b.p.length);
+const ENTORNO = {
+  casas: juntar(porY(plano.casas.filter((c) => !c.grande)).map((c) => volume(c.p, ALTURA.CASA))),
+  galpoes: juntar(porY(plano.casas.filter((c) => c.grande)).map((c) => volume(c.p, ALTURA.GALPAO))),
+  anexos: juntar(porY(plano.anexos.map((p) => ({ p }))).map((a) => volume(a.p, ALTURA.ANEXO))),
+};
 
 @Component({
   selector: 'app-mapa-page',
@@ -85,7 +93,13 @@ export class MapaPage {
     return { tipo: q.tipo, piso: path(p), linhas: path(dentro) + `M${m1[0]},${m1[1]}L${m2[0]},${m2[1]}` };
   });
   protected readonly outros = OUTROS;
-  protected readonly casario = plano.casario.map((p) => path(p));
+  protected readonly entorno = ENTORNO;
+  protected readonly camadasEntorno = [
+    { classe: 'casa', v: ENTORNO.casas },
+    { classe: 'galpao', v: ENTORNO.galpoes },
+    { classe: 'anexo', v: ENTORNO.anexos },
+  ];
+  protected readonly casario = [...plano.casario, ...plano.quintais].map((p) => path(p));
   /** Vias de carro (com contorno) e de pedestre (tracejadas). */
   protected readonly vias = plano.vias
     .filter((v) => !['footway', 'path', 'steps'].includes(v.tipo))

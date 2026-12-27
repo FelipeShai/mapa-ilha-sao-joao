@@ -18,14 +18,6 @@
     [attr.height]="plano.viewBox[3] + 4000"
     class="mata"
   />
-  <defs>
-    <!-- textura de casario: quadradinhos do tamanho de uma casa -->
-    <pattern id="casario" patternUnits="userSpaceOnUse" width="14" height="11" patternTransform="rotate(-28)">
-      <rect width="14" height="11" class="casario-fundo" />
-      <rect x="1" y="1" width="8" height="6" rx="0.8" class="casario-casa" />
-      <rect x="9.5" y="6.5" width="3.5" height="3.5" rx="0.5" class="casario-casa" />
-    </pattern>
-  </defs>
   @for (d of urbano; track $index) {
     <path [attr.d]="d" class="urbano" />
   }
@@ -84,6 +76,9 @@
   }
   <!-- prédios: sombras primeiro, depois volumes de trás pra frente -->
   <g class="sombras">
+    <path [attr.d]="entorno.casas.sombra" />
+    <path [attr.d]="entorno.galpoes.sombra" />
+    <path [attr.d]="entorno.anexos.sombra" />
     @for (v of outros; track $index) {
       <path [attr.d]="v.sombra" />
     }
@@ -93,6 +88,14 @@
       }
     }
   </g>
+  <!-- entorno: casas e galpões de verdade (Overture + satélite), um caminho por camada -->
+  @for (c of camadasEntorno; track c.classe) {
+    <g [class]="'volume ' + c.classe">
+      <path [attr.d]="c.v.claro" class="parede claro" />
+      <path [attr.d]="c.v.escuro" class="parede escuro" />
+      <path [attr.d]="c.v.telhado" class="telhado" />
+    </g>
+  }
   @for (v of outros; track $index) {
     <g class="volume outro">
       @for (w of v.paredes; track $index) {
@@ -196,11 +199,12 @@
   </button>
 </div>
 
-<a class="credito" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+<a class="credito" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · Overture Maps</a>
 
 <ul class="legenda">
   <li><span class="cor bloco"></span>Bloco</li>
   <li><span class="cor sobrado"></span>Sobrado</li>
+  <li><span class="cor casa"></span>Casa</li>
 </ul>
 
 @if (aviso(); as a) {

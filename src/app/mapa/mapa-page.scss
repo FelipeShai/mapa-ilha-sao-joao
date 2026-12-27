@@ -39,13 +39,7 @@
   fill-rule: evenodd;
 }
 .casario {
-  fill: url(#casario);
-}
-.casario-fundo {
-  fill: #eee9e0;
-}
-.casario-casa {
-  fill: #e3dbcd;
+  fill: #ece6dc;
 }
 .vao {
   stroke-width: 1;
@@ -236,6 +230,50 @@
   .parede {
     fill: #d9d3c8;
     stroke: #cfc8bb;
+  }
+}
+
+// entorno: casas em tom neutro quente, galpões mais frios, ampliações dos sobrados num terracota claro
+.casa {
+  .telhado {
+    fill: #e4ddd1;
+    stroke: #c9bfae;
+  }
+  .parede.claro {
+    fill: #d6ccbc;
+    stroke: #c9bfae;
+  }
+  .parede.escuro {
+    fill: #cbc0ae;
+    stroke: #bfb4a2;
+  }
+}
+.galpao {
+  .telhado {
+    fill: #e2e4e6;
+    stroke: #c3c7cc;
+  }
+  .parede.claro {
+    fill: #cfd3d8;
+    stroke: #c3c7cc;
+  }
+  .parede.escuro {
+    fill: #c2c7cd;
+    stroke: #b7bcc2;
+  }
+}
+.anexo {
+  .telhado {
+    fill: #f1dcc8;
+    stroke: #d9b899;
+  }
+  .parede.claro {
+    fill: #e5c7aa;
+    stroke: #d9b899;
+  }
+  .parede.escuro {
+    fill: #dbb998;
+    stroke: #cfae8e;
   }
 }
 
@@ -512,6 +550,10 @@
     background: var(--laranja);
     box-shadow: inset 0 0 0 1px var(--laranja-borda);
   }
+  .casa {
+    background: #e4ddd1;
+    box-shadow: inset 0 0 0 1px #b3a894;
+  }
 }
 
 .cartao {
@@ -575,12 +617,6 @@
   }
   .urbano {
     fill: #23262c;
-  }
-  .casario-fundo {
-    fill: #25292f;
-  }
-  .casario-casa {
-    fill: #2f343c;
   }
   .vao {
     &.piso {
@@ -706,6 +742,52 @@
         fill: #d9a52e;
         stroke: #b58a1c;
       }
+    }
+  }
+
+  .casario {
+    fill: #262a30;
+  }
+  .casa {
+    .telhado {
+      fill: #3b3f46;
+      stroke: #4b5059;
+    }
+    .parede.claro {
+      fill: #31353b;
+      stroke: #444951;
+    }
+    .parede.escuro {
+      fill: #2b2f35;
+      stroke: #40454d;
+    }
+  }
+  .galpao {
+    .telhado {
+      fill: #3d434b;
+      stroke: #525965;
+    }
+    .parede.claro {
+      fill: #333940;
+      stroke: #4a515b;
+    }
+    .parede.escuro {
+      fill: #2d3238;
+      stroke: #454b54;
+    }
+  }
+  .anexo {
+    .telhado {
+      fill: #5e4836;
+      stroke: #876648;
+    }
+    .parede.claro {
+      fill: #4c3a2c;
+      stroke: #765a40;
+    }
+    .parede.escuro {
+      fill: #433326;
+      stroke: #6d5239;
     }
   }
 
