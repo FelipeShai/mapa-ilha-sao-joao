@@ -55,10 +55,9 @@ function svg(alvo) {
   const k = W / vw, px = (n) => n / k;
   const o = [];
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${vx} ${vy} ${vw} ${vh}">`);
-  o.push(`<defs><pattern id="c" patternUnits="userSpaceOnUse" width="14" height="11" patternTransform="rotate(-28)"><rect width="14" height="11" fill="#eee9e0"/><rect x="1" y="1" width="8" height="6" rx=".8" fill="#e3dbcd"/><rect x="9.5" y="6.5" width="3.5" height="3.5" rx=".5" fill="#e3dbcd"/></pattern></defs>`);
   o.push(`<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="#cfe2c0"/>`);
   for (const u of plano.urbano) o.push(`<path d="${PP(u)}" fill="#f1ede6" fill-rule="evenodd"/>`);
-  for (const c of plano.casario) o.push(`<path d="${P(c)}" fill="url(#c)"/>`);
+  for (const c of [...plano.casario, ...plano.quintais]) o.push(`<path d="${P(c)}" fill="#ece6dc"/>`);
   for (const v of plano.vaos) o.push(`<path d="${P(v.p)}" fill="${v.tipo === 'verde' ? '#d5e7c5' : '#e9e4da'}"/>`);
   for (const p of plano.patios) o.push(`<path d="${P(p)}" fill="#e5e2dc"/>`);
   for (const v of plano.vielas) o.push(`<path d="${P(v.pontos, false)}" fill="none" stroke="#d5cbb9" stroke-width="${v.largura + px(2)}" stroke-linecap="square"/>`);
@@ -70,6 +69,19 @@ function svg(alvo) {
   const cor = (v) => (v.piso === 'unpaved' ? ['#d6c39b', '#efe3c6'] : ['primary', 'secondary'].includes(v.tipo) ? ['#e3c36e', '#fde9a8'] : ['#d2cbbd', '#ffffff']);
   for (const v of carro) o.push(`<path d="${P(v.pontos, false)}" fill="none" stroke="${cor(v)[0]}" stroke-width="${v.largura + px(3)}" stroke-linecap="round" stroke-linejoin="round"/>`);
   for (const v of carro) o.push(`<path d="${P(v.pontos, false)}" fill="none" stroke="${cor(v)[1]}" stroke-width="${v.largura}" stroke-linecap="round" stroke-linejoin="round"/>`);
+  // entorno: casas, galpões, ampliações dos sobrados e prédios avulsos
+  const ENT = [
+    [plano.casas.filter((c) => !c.grande).map((c) => c.p), 1.6, { t: '#e4ddd1', c: '#d6ccbc', e: '#cbc0ae', s: '#c9bfae' }],
+    [plano.casas.filter((c) => c.grande).map((c) => c.p), 2.2, { t: '#e2e4e6', c: '#cfd3d8', e: '#c2c7cd', s: '#c3c7cc' }],
+    [plano.anexos, 1.8, { t: '#f1dcc8', c: '#e5c7aa', e: '#dbb998', s: '#d9b899' }],
+    [plano.outros, 2, { t: '#ebe7df', c: '#d9d3c8', e: '#d0c9bc', s: '#cfc8bb' }],
+  ];
+  for (const [ps, h] of ENT) for (const p of ps) o.push(`<path d="${volume(p, h).sombra}" fill="rgba(70,55,35,.14)"/>`);
+  for (const [ps, h, c] of ENT) for (const p of ps) {
+    const v = volume(p, h);
+    for (const w of v.paredes) o.push(`<path d="${w.d}" fill="${w.escuro ? c.e : c.c}" stroke="${c.s}" stroke-width="${px(0.8)}"/>`);
+    o.push(`<path d="${v.telhado}" fill="${c.t}" stroke="${c.s}" stroke-width="${px(0.8)}"/>`);
+  }
   const vols = [...plano.edificacoes].sort((a, b) => a.centro[1] - b.centro[1])
     .map((e) => ({ e, vs: e.partes.map((p) => volume(p, ALT[e.tipo])) }));
   for (const { vs } of vols) for (const v of vs) o.push(`<path d="${v.sombra}" fill="rgba(70,55,35,.16)"/>`);
