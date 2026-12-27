@@ -1,4 +1,5 @@
 :host {
+  -webkit-tap-highlight-color: transparent;
   --azul: #dde6f3;
   --azul-borda: #5b82b8;
   --laranja: #f7e4d1;
@@ -169,6 +170,15 @@
 
 .predio {
   cursor: pointer;
+  // sem o retângulo azul que o navegador do celular pinta no link ao tocar
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+
+  // teclado: contorno no telhado, não na caixa do link
+  &:focus-visible .telhado {
+    stroke: #ffd166;
+    stroke-width: 2.5;
+  }
 
   .telhado {
     fill: #dde6f3;
