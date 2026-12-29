@@ -11,6 +11,7 @@ import {
 import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { Abas } from '../abas/abas';
 import { SITE_URL } from '../config';
 import { aplicarSeo } from '../mapa/seo';
 import { ABERTURA, CAPITULOS, FONTES, MARCOS_TEMPO, pedacos } from './conteudo';
@@ -27,7 +28,7 @@ const palavras = [...ABERTURA, ...CAPITULOS.flatMap((c) => c.paragrafos)].join('
 
 @Component({
   selector: 'app-historia-page',
-  imports: [RouterLink, NgTemplateOutlet],
+  imports: [RouterLink, NgTemplateOutlet, Abas],
   templateUrl: './historia-page.html',
   styleUrl: './historia-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
