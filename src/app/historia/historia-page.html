@@ -1,0 +1,85 @@
+<ng-template #texto let-partes>@for (p of partes; track $index) {@if (numero(p)) {<sup><a class="nota" [href]="'historia#fonte-' + p" [title]="titulos.get(p)" [attr.aria-label]="'Fonte ' + p" (click)="ir($event, 'fonte-' + p, p)">{{ p }}</a></sup>} @else {{{ p }}}}</ng-template>
+
+<header class="barra">
+  <a class="voltar" routerLink="/">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    Mapa
+  </a>
+  <span class="marca">Ilha de São João</span>
+</header>
+
+<section class="capa">
+  <div class="capa-fundo" aria-hidden="true"></div>
+  <div class="capa-texto">
+    <p class="chapeu">História</p>
+    <h1>Ilha de São João</h1>
+    <p class="linha-fina">Do mangue ao trilho: como um conjunto operário virou bairro</p>
+    <p class="meta">{{ minutos }} min de leitura · {{ fontes.length }} fontes · Simões Filho, Bahia</p>
+  </div>
+</section>
+
+<div class="corpo">
+  <nav class="tempo" aria-label="Linha do tempo">
+    <ol>
+      @for (m of marcos; track m.ano) {
+        <li [class.ativo]="ativo() === m.cap">
+          <a [href]="'historia#' + m.cap" (click)="ir($event, m.cap)">
+            <span class="ano">{{ m.ano }}</span>
+            <span class="rotulo">{{ m.rotulo }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <article class="texto">
+    <div class="abertura">
+      @for (partes of abertura; track $index) {
+        <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: partes }" /></p>
+      }
+    </div>
+
+    @for (c of capitulos; track c.id) {
+      <section class="capitulo" [id]="c.id">
+        <header>
+          <span class="numero" aria-hidden="true">{{ c.numero }}</span>
+          <p class="periodo">{{ c.periodo }}</p>
+          <h2>{{ c.titulo }}</h2>
+        </header>
+        @for (partes of c.partes; track $index) {
+          <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: partes }" /></p>
+        }
+      </section>
+    }
+
+    <aside class="aviso">
+      <h3>Sobre as fontes</h3>
+      <p>
+        Parte desta história vem de documentos e da imprensa; outra parte, de memórias de moradores publicadas em blogs, e
+        está marcada assim no texto. Não encontramos registro de quem construiu o conjunto, de onde vem o nome “Copa” nem
+        documento que confirme que a área era da Base Naval. Se você tem fotos, papéis ou lembranças, eles podem completar
+        este capítulo.
+      </p>
+    </aside>
+
+    <section class="fontes" id="fontes">
+      <h2>Fontes</h2>
+      <ol>
+        @for (f of fontes; track f.n) {
+          <li [id]="'fonte-' + f.n" [class.destaque]="destaque() === f.n">
+            <span class="n">{{ f.n }}</span>
+            <div>
+              <a [href]="f.url" target="_blank" rel="noopener">{{ f.titulo }}</a>
+              <span class="detalhe">{{ f.onde }} · {{ f.data }}</span>
+              <span class="tipo" [attr.data-tipo]="f.tipo">{{ f.tipo }}</span>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <footer class="fim">
+      <a class="ao-mapa" routerLink="/">Explorar o mapa da Ilha</a>
+    </footer>
+  </article>
+</div>

@@ -1,0 +1,544 @@
+:host {
+  --papel: #f7f3ec;
+  --papel-2: #efe8dc;
+  --tinta: #1f2a37;
+  --tinta-2: #4b5563;
+  --tinta-3: #6b7280;
+  --linha: #ddd3c3;
+  --acento: #0f4c5c;
+  --ocre: #a5642a;
+  --mangue: #4f7a5a;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  display: block;
+  min-height: 100dvh;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --papel: #121519;
+    --papel-2: #1a1e23;
+    --tinta: #ebe6dd;
+    --tinta-2: #b9b3a8;
+    --tinta-3: #8f8a82;
+    --linha: #2c3138;
+    --acento: #7cc4d4;
+    --ocre: #e0a36a;
+    --mangue: #8fc09b;
+  }
+}
+
+a {
+  color: inherit;
+}
+a:focus-visible {
+  outline: 2px solid var(--ocre);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+// ---------- barra do topo ----------
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 52px;
+  padding: 0 1rem;
+  background: color-mix(in srgb, var(--papel) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--linha) 70%, transparent);
+
+  .voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.7rem 0.35rem 0.45rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    color: var(--acento);
+    background: color-mix(in srgb, var(--acento) 10%, transparent);
+    transition: background 0.15s;
+
+    &:hover {
+      background: color-mix(in srgb, var(--acento) 18%, transparent);
+    }
+  }
+  .marca {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--tinta-2);
+  }
+}
+
+// ---------- capa ----------
+
+.capa {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(74vh, 620px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.capa-fundo {
+  position: absolute;
+  inset: -4%;
+  z-index: -1;
+  background: url('/og/historia-capa.png') center 40% / cover no-repeat;
+  filter: saturate(0.85);
+  transform: scale(1.04);
+}
+@media (prefers-color-scheme: dark) {
+  .capa-fundo {
+    filter: saturate(0.6) brightness(0.55);
+  }
+}
+// degradê fora do .capa-fundo: o filtro do fundo não pode escurecer a cor do papel
+.capa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+      linear-gradient(180deg, color-mix(in srgb, var(--papel) 10%, transparent) 0%, transparent 30%),
+      linear-gradient(0deg, var(--papel) 4%, color-mix(in srgb, var(--papel) 88%, transparent) 34%, color-mix(in srgb, var(--papel) 20%, transparent) 72%);
+}
+.capa-texto {
+  width: min(100% - 2.5rem, 1040px);
+  margin: 0 auto;
+  padding-bottom: clamp(1.5rem, 5vh, 3rem);
+}
+.chapeu {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ocre);
+}
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+}
+.linha-fina {
+  max-width: 34ch;
+  margin: 0.9rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  line-height: 1.3;
+  color: var(--tinta-2);
+}
+.meta {
+  margin: 1.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--tinta-3);
+}
+
+// ---------- corpo: linha do tempo + texto ----------
+
+.corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100% - 2.5rem, 1040px);
+  margin: 0 auto;
+}
+
+.tempo {
+  position: sticky;
+  top: 52px;
+  z-index: 5;
+  margin: 0 -1.25rem;
+  background: color-mix(in srgb, var(--papel) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+
+  ol {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.55rem 1.25rem;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .ano {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1rem;
+    font-variant-numeric: lining-nums;
+    color: var(--tinta-2);
+    transition: color 0.2s;
+  }
+  .rotulo {
+    font-size: 0.72rem;
+    color: var(--tinta-3);
+    white-space: nowrap;
+  }
+  li.ativo a {
+    background: color-mix(in srgb, var(--acento) 11%, transparent);
+  }
+  li.ativo .ano {
+    color: var(--acento);
+  }
+}
+
+@media (min-width: 960px) {
+  .corpo {
+    grid-template-columns: 190px minmax(0, 680px);
+    justify-content: space-between;
+    gap: 4rem;
+  }
+  .tempo {
+    top: 84px;
+    align-self: start;
+    margin: 3.2rem 0 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+
+    ol {
+      position: relative;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding: 0 0 0 1.1rem;
+      overflow: visible;
+
+      // trilho vertical
+      &::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 0.6rem;
+        bottom: 0.6rem;
+        width: 1px;
+        background: var(--linha);
+      }
+    }
+    li {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: calc(-1.1rem + 1px);
+        top: 0.72rem;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--papel);
+        box-shadow: 0 0 0 1.5px var(--linha);
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      &.ativo::before {
+        background: var(--acento);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 22%, transparent);
+      }
+    }
+    a {
+      padding: 0.3rem 0.5rem;
+      &:hover {
+        background: var(--papel-2);
+      }
+    }
+    li.ativo a {
+      background: none;
+    }
+    .rotulo {
+      white-space: normal;
+    }
+  }
+}
+
+// ---------- texto ----------
+
+.texto {
+  padding: 2.4rem 0 4rem;
+  font-family: var(--serif);
+  font-size: clamp(1.08rem, 1.3vw + 0.7rem, 1.2rem);
+  line-height: 1.72;
+  font-variation-settings: 'opsz' 14;
+  hanging-punctuation: first;
+  text-wrap: pretty;
+
+  p {
+    margin: 0 0 1.25em;
+  }
+}
+
+.abertura {
+  font-size: 1.12em;
+  line-height: 1.65;
+  color: var(--tinta);
+
+  p:first-child::first-letter {
+    float: left;
+    margin: 0.06em 0.09em 0 -0.02em;
+    font-weight: 600;
+    font-size: 4.1em;
+    line-height: 0.82;
+    color: var(--acento);
+    font-variation-settings: 'opsz' 144;
+  }
+}
+
+.capitulo {
+  margin-top: 3.6rem;
+  scroll-margin-top: 130px;
+
+  header {
+    position: relative;
+    margin-bottom: 1.4rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--linha);
+  }
+  .numero {
+    position: absolute;
+    right: 0;
+    top: 0.6rem;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 4.2rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--ocre) 38%, transparent);
+    font-variation-settings: 'opsz' 144;
+    pointer-events: none;
+  }
+  .periodo {
+    margin: 0 0 0.35rem;
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mangue);
+  }
+  h2 {
+    max-width: 18ch;
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3.6vw, 2.3rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 96;
+  }
+}
+@media (min-width: 960px) {
+  .capitulo {
+    scroll-margin-top: 80px;
+  }
+}
+
+sup {
+  line-height: 0;
+}
+.nota {
+  display: inline;
+  min-width: 1.35em;
+  margin-left: 0.12em;
+  padding: 0.12em 0.32em;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.62em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: 0.15em;
+  color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 11%, transparent);
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  &:hover {
+    color: var(--papel);
+    background: var(--acento);
+  }
+}
+
+// ---------- notas finais ----------
+
+.aviso {
+  margin: 3.6rem 0 0;
+  padding: 1.3rem 1.4rem;
+  border-radius: 14px;
+  background: var(--papel-2);
+  border: 1px solid var(--linha);
+  font-family: var(--sans);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--tinta-2);
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ocre);
+  }
+  p {
+    margin: 0;
+  }
+}
+
+.fontes {
+  margin-top: 3.4rem;
+  scroll-margin-top: 130px;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-weight: 600;
+    font-size: 1.6rem;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.5rem;
+    padding: 0.8rem 0.6rem;
+    margin: 0 -0.6rem;
+    border-radius: 10px;
+    border-bottom: 1px solid var(--linha);
+    scroll-margin-top: 140px;
+    transition: background 0.6s;
+
+    &.destaque {
+      background: color-mix(in srgb, var(--ocre) 16%, transparent);
+      transition: none;
+    }
+  }
+  .n {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--acento);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--tinta) 25%, transparent);
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .detalhe {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--tinta-3);
+  }
+  .tipo {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--tinta-2);
+    background: var(--papel-2);
+    border: 1px solid var(--linha);
+
+    &[data-tipo='Documento oficial'] {
+      color: var(--acento);
+      border-color: color-mix(in srgb, var(--acento) 35%, transparent);
+    }
+    &[data-tipo='Memória de moradores'] {
+      color: var(--ocre);
+      border-color: color-mix(in srgb, var(--ocre) 40%, transparent);
+    }
+    &[data-tipo='Acadêmico'] {
+      color: var(--mangue);
+      border-color: color-mix(in srgb, var(--mangue) 40%, transparent);
+    }
+  }
+}
+@media (min-width: 960px) {
+  .fontes li {
+    scroll-margin-top: 90px;
+  }
+}
+
+.fim {
+  margin-top: 3rem;
+  text-align: center;
+
+  .ao-mapa {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: #fff;
+    background: var(--acento);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--acento) 30%, transparent);
+    transition: transform 0.15s;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .fim .ao-mapa {
+    color: #0e1a1e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
