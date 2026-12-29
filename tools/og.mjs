@@ -123,4 +123,11 @@ function grava(nome, { mapa, overlay }) {
 const opts = { font: { fontFiles: fontes, loadSystemFonts: false, defaultFontFamily: 'Inter' }, fitTo: { mode: 'width', value: W } };
 for (const e of plano.edificacoes) grava(`${e.codigo.toLowerCase()}.png`, svg(e));
 grava('ilha.png', svg(null));
+// História: capa sem o cartão (fundo da abertura da página) e prévia de link com título próprio
+const geral = svg(null);
+grava('historia-capa.png', { mapa: geral.mapa, overlay: '<svg></svg>' });
+grava('historia.png', {
+  mapa: geral.mapa,
+  overlay: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect x="48" y="${H - 228}" width="720" height="180" rx="24" fill="#fff" fill-opacity=".96"/><text x="84" y="${H - 164}" font-family="Inter" font-weight="700" font-size="26" fill="#0f4c5c">HISTÓRIA</text><text x="84" y="${H - 108}" font-family="Inter" font-weight="800" font-size="50" fill="#1f2a37">Ilha de São João</text><text x="84" y="${H - 70}" font-family="Inter" font-weight="500" font-size="26" fill="#4b5563">Do mangue ao trilho, 1981 a hoje</text></svg>`,
+});
 console.log(`${plano.edificacoes.length} imagens em public/og/`);

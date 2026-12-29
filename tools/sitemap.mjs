@@ -8,7 +8,7 @@ const site = readFileSync(join(raiz, 'src/app/config.ts'), 'utf8').match(/SITE_U
 const plano = JSON.parse(readFileSync(join(raiz, 'src/app/data/plano.json'), 'utf8'));
 const hoje = new Date().toISOString().slice(0, 10);
 
-const urls = [`${site}/`, ...plano.edificacoes.map((e) => `${site}/${e.codigo.toLowerCase()}/`)];
+const urls = [`${site}/`, `${site}/historia/`, ...plano.edificacoes.map((e) => `${site}/${e.codigo.toLowerCase()}/`)];
 const xml =
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls
