@@ -26,7 +26,7 @@ const ENDERECO = {
   addressCountry: 'BR',
 };
 
-interface Pagina {
+export interface Pagina {
   titulo: string;
   descricao: string;
   url: string;
