@@ -469,27 +469,6 @@
     font-weight: 700;
     color: #0f4c5c;
   }
-  .historia {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-decoration: none;
-    color: #8a521f;
-    background: #f6ecdf;
-    transition: background 0.15s;
-
-    &:hover {
-      background: #efdfca;
-    }
-    &:focus-visible {
-      outline: 2px solid #ffd166;
-      outline-offset: 2px;
-    }
-  }
   input {
     font-size: 1rem;
     padding: 0.45rem 0.5rem;
@@ -885,14 +864,6 @@
 
     .marca {
       color: #7cc4d4;
-    }
-    .historia {
-      color: #e0a36a;
-      background: #2c2620;
-
-      &:hover {
-        background: #3a3129;
-      }
     }
     input {
       color: #e8ebef;

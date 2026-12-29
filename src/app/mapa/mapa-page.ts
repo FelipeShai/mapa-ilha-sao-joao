@@ -13,7 +13,8 @@ import {
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { Abas } from '../abas/abas';
 import {
   Edificacao,
   NOMES_DE_RUA,
@@ -63,7 +64,7 @@ const ENTORNO = {
 
 @Component({
   selector: 'app-mapa-page',
-  imports: [RouterLink],
+  imports: [Abas],
   templateUrl: './mapa-page.html',
   styleUrl: './mapa-page.scss',
 })
